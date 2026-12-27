@@ -1,26 +1,557 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-noto-sans), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
+@theme {
+  --color-maroon: #5a0f1c;
+  --color-maroon-dark: #430a14;
+  --color-gold: #d4a24c;
+  --color-gold-light: #f0d08c;
+  --color-gold-deep: #a87416;
+  --color-ivory: #fff9f0;
+  --color-ink: #231a1a;
+  --color-muted: #51423f;
+
+  --breakpoint-3xl: 120rem;
+  --breakpoint-4xl: 160rem;
+
+  /* The clamp() sets phone to laptop sizes; the min() takes over on larger
+     screens so text keeps growing with the photos and columns around it. */
+  --text-sm: max(
+    clamp(0.875rem, 0.85rem + 0.15vw, 1.0625rem),
+    min(0.6rem + 0.45vw, 1.35rem)
+  );
+  --text-base: max(
+    clamp(1rem, 0.95rem + 0.25vw, 1.25rem),
+    min(0.68rem + 0.6vw, 1.75rem)
+  );
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.5rem);
+  --text-h3: max(clamp(1.25rem, 1.1rem + 0.5vw, 1.75rem), min(1.55vw, 2.5rem));
+  --text-h2: max(clamp(1.75rem, 1.2rem + 1.9vw, 3.5rem), min(3.2vw, 4.875rem));
+  --text-h1: clamp(2.5rem, 1.4rem + 3vw, 6rem);
+}
+
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --nav-height: clamp(68px, 6vw, 104px);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 1rem);
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  p {
+    max-width: 65ch;
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition: none !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-main {
+    width: min(92%, 1440px);
+    margin-inline: auto;
+    padding-inline: clamp(0rem, 3vw - 0.5rem, 3rem);
+  }
+  @media (min-width: 1920px) {
+    .container-main {
+      width: min(92%, 1800px);
+    }
+  }
+  @media (min-width: 2560px) {
+    .container-main {
+      width: min(92%, 2200px);
+    }
+  }
+
+  .site-header {
+    top: 0;
+  }
+
+  /* Wider than .container-main so the logo sits near the left edge.
+     Equal side columns keep the menu centred. */
+  .navbar-main {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    height: var(--nav-height);
+    max-width: 2400px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2.2vw, 3.5rem);
+  }
+  /* The links share the space between logo and button equally (see the nav's
+     justify-evenly), so the outer gaps come from there too. */
+  @media (min-width: 1024px) {
+    .navbar-main {
+      grid-template-columns: auto 1fr auto;
+      column-gap: 0;
+    }
+  }
+
+  /* Centres the hero text between the navbar and the enquiry bar, which
+     overlaps the bottom 3.5rem of the 16:9 hero. */
+  @media (min-width: 1024px) {
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(56.25vw - 3.5rem);
+      padding-block: 1rem !important;
+    }
+  }
+
+  /* Tuned to the space beside the photo in these two sections. */
+  @media (min-width: 77.5rem) {
+    .hero-content {
+      --text-h1: clamp(3.6rem, 4.75vw, 8rem);
+      --text-lg: clamp(1.3rem, 1.65vw, 2.6rem);
+    }
+  }
+  @media (min-width: 64rem) {
+    .about {
+      --text-h2: clamp(1.75rem, 3.2vw, 4.875rem);
+    }
+    .hero-content .btn,
+    .about .btn {
+      font-size: 1em;
+    }
+  }
+
+  .section {
+    padding-block: clamp(2.5rem, 4.5vw, 7.5rem);
+  }
+
+  /* Maroon bands run the full width of the screen. */
+  .panel {
+    color: var(--color-ivory);
+    background: linear-gradient(
+      115deg,
+      var(--color-maroon-dark),
+      #6d1424 55%,
+      var(--color-maroon)
+    );
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 44px;
+    padding: 0.6em 1.5em;
+    border-radius: 999px;
+    font-size: max(
+      clamp(1rem, 0.95rem + 0.2vw, 1.1875rem),
+      min(0.55rem + 0.6vw, 1.5rem)
+    );
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      scale 0.15s;
+  }
+  .btn:active {
+    scale: 0.96;
+  }
+  .btn-maroon {
+    color: #fff;
+    background: var(--color-maroon);
+  }
+  .btn-maroon:hover {
+    background: #7a1a2b;
+  }
+  .btn-gold {
+    color: var(--color-ink);
+    background: var(--color-gold-light);
+  }
+  .btn-gold:hover {
+    background: #fff0cc;
+  }
+  .btn-outline {
+    color: var(--color-ink);
+    background: #fff;
+    box-shadow: inset 0 0 0 2px var(--color-gold);
+  }
+  .btn-outline:hover {
+    background: #fdf0d8;
+  }
+
+  .field {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.85rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid #ddcfc0;
+    border-radius: 0.75rem;
+    background: #fff;
+  }
+  .field:focus-within {
+    border-color: var(--color-maroon);
+    box-shadow: 0 0 0 2px var(--color-maroon);
+  }
+  .field svg {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .field label {
+    grid-area: 1 / 2;
+  }
+  .field input {
+    grid-area: 2 / 2;
+  }
+  .field input,
+  .field select {
+    display: block;
+    width: 100%;
+    min-height: 32px;
+    font-size: max(16px, 1em);
+    color: var(--color-muted);
+    background: transparent;
+    outline: none;
+    appearance: none;
+  }
+
+  /* These cover their whole field, so a tap anywhere opens the list or calendar.
+     Left and top padding clear icon and label. */
+  .field select,
+  .field-trigger {
+    --label-height: calc(var(--text-sm) * 1.25);
+    grid-area: 1 / 1 / 3 / 3;
+    width: auto;
+    margin: -0.6rem -1rem;
+    padding: calc(0.6rem + var(--label-height)) 1rem 0.6rem 3.85rem;
+    min-height: calc(1.2rem + var(--label-height) + 32px);
+    border-radius: inherit;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .field-trigger {
+    font-size: max(16px, 1em);
+    line-height: 32px;
+    text-align: left;
+    white-space: nowrap;
+    color: var(--color-muted);
+    outline: none;
+  }
+
+  /* Calendar: as wide as its field, with a comfortable minimum where the form
+     is a single row. Sizes scale with the screen. */
+  .calendar {
+    --cell: clamp(2.5rem, 2.3vw, 3.5rem);
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    width: 100%;
+    max-width: 32rem;
+    padding: clamp(0.4rem, 0.7vw, 1rem);
+    scroll-margin-bottom: 1rem;
+    border: 1px solid #ddcfc0;
+    border-radius: 0.9rem;
+    background: #fff;
+    box-shadow: 0 14px 35px rgba(67, 10, 20, 0.2);
+    line-height: 1.35;
+    outline: none;
+  }
+  @media (min-width: 77.5rem) {
+    .calendar {
+      min-width: 21rem;
+    }
+  }
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .calendar-day {
+    height: var(--cell);
+    border-radius: 0.6rem;
+    cursor: pointer;
+  }
+  .calendar-action {
+    min-height: 44px;
+    padding-inline: 0.75rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    color: var(--color-maroon);
+    cursor: pointer;
+  }
+  .calendar-day:hover,
+  .calendar-action:hover {
+    background: #fbeed3;
+  }
+  .calendar-day[aria-current="date"] {
+    box-shadow: inset 0 0 0 2px var(--color-gold);
+  }
+  .calendar-day[aria-pressed="true"] {
+    color: #fff;
+    background: var(--color-maroon);
+  }
+  .calendar button:focus-visible {
+    outline: 2px solid var(--color-maroon);
+    outline-offset: -2px;
+  }
+  .calendar button:disabled {
+    color: #a3968f;
+    background: none;
+    cursor: default;
+  }
+
+  /* Styled list where supported; other browsers keep their native picker. */
+  @supports (appearance: base-select) {
+    .field select,
+    .field select::picker(select) {
+      appearance: base-select;
+    }
+    .field select {
+      display: block;
+      overflow: hidden;
+      border: 0;
+      line-height: 32px;
+      white-space: nowrap;
+    }
+    .field select::picker-icon,
+    .field option::checkmark {
+      display: none;
+    }
+    .field select::picker(select) {
+      box-sizing: border-box;
+      width: anchor-size(width);
+      max-height: min(32rem, 100svh - var(--nav-height) - 2rem);
+      margin-block: 0.5rem;
+      padding: clamp(0.4rem, 0.7vw, 1rem);
+      overflow-y: auto;
+      border: 1px solid #ddcfc0;
+      border-radius: 0.9rem;
+      background: #fff;
+      box-shadow: 0 14px 35px rgba(67, 10, 20, 0.2);
+      position-area: block-end;
+      position-try-fallbacks: none;
+    }
+    .field option {
+      min-height: clamp(44px, 2.6vw, 60px);
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.6rem;
+      color: var(--color-ink);
+      line-height: 1.35;
+      white-space: normal;
+      cursor: pointer;
+    }
+    .field option:hover,
+    .field option:focus-visible {
+      background: #fbeed3;
+      outline: none;
+    }
+    .field option:checked {
+      color: #fff;
+      background: var(--color-maroon);
+    }
+  }
+
+  /* Below 1024px: a full-width band with a curved, gold-rimmed bottom.
+     From 1024px: curved on the right, with ::before carrying the colour to the
+     left edge of the screen while the text stays in the container. */
+  .why-panel {
+    position: relative;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0 0 50% 50% / 0 0 2.25rem 2.25rem;
+    background: linear-gradient(90deg, var(--color-maroon-dark), #6d1424);
+    box-shadow: 0 0.5rem 0 var(--color-gold);
+  }
+  @media (min-width: 64rem) {
+    .why-panel {
+      margin-left: 0;
+      border-radius: 0 9rem 9rem 0 / 0 50% 50% 0;
+      box-shadow: clamp(0.5rem, 1vw, 1rem) 0 0 var(--color-gold);
+    }
+    .why-panel::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      right: calc(100% - 1px);
+      width: 50vw;
+      background: var(--color-maroon-dark);
+    }
+  }
+
+  /* Cards rise and their photo zooms a little, only where a mouse can hover. */
+  .lift {
+    transition:
+      translate 0.3s,
+      box-shadow 0.3s;
+  }
+  .lift img {
+    transition: scale 0.5s;
+  }
+  @media (hover: hover) {
+    .lift:hover {
+      translate: 0 -6px;
+      box-shadow: 0 14px 32px rgba(67, 10, 20, 0.2);
+    }
+    .lift:hover img {
+      scale: 1.05;
+    }
+  }
+
+  /* Glow over the chandelier in the hero photo. The photo is centred and covers
+     this box, so on wide screens the glow is placed by the photo's own size. */
+  .hero-photo {
+    --glow-x: 50cqw;
+    --glow-y: 30cqh;
+    --glow-size: 62cqw;
+    container-type: size;
+  }
+  @media (min-width: 40rem) {
+    .hero-photo {
+      --photo: max(100cqw, 177.7cqh);
+      --glow-x: calc(50cqw + 0.24 * var(--photo));
+      --glow-y: 28cqh;
+      --glow-size: calc(0.24 * var(--photo));
+    }
+  }
+  .hero-photo::after,
+  .chandelier-glow::before {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .hero-photo::after {
+    left: var(--glow-x);
+    top: var(--glow-y);
+    width: var(--glow-size);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, rgba(255, 200, 100, 0.6), transparent);
+    mix-blend-mode: screen;
+  }
+  .chandelier-glow {
+    position: relative;
+    isolation: isolate;
+  }
+  .chandelier-glow::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(255, 200, 100, 0.45), transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The hero photo starts dark and the lights come on. */
+    .hero-photo img {
+      animation: lights-on 1.8s ease-out;
+    }
+    .hero-photo::after {
+      animation: glow 3.5s ease-in-out 1.8s infinite alternate backwards;
+    }
+    .chandelier-glow::before {
+      animation: glow 3.5s ease-in-out infinite alternate;
+    }
+    .twinkle {
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+    .lightbox[open] {
+      animation: fade-in 0.25s ease-out;
+    }
+
+    /* The navbar gets 18% shorter once the page is scrolled: that much of it
+       slides off the top while its contents move down to stay centred. */
+    @supports (animation-timeline: scroll()) {
+      .site-header {
+        top: calc(var(--nav-height) * -0.18);
+      }
+      .navbar-main,
+      .navbar-main > a:first-child {
+        animation: nav-settle linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 calc(var(--nav-height) * 0.18);
+      }
+      .navbar-main > a:first-child {
+        transform-origin: left center;
+        animation-name: logo-shrink;
+      }
+    }
+  }
+}
+
+@keyframes lights-on {
+  0%,
+  22% {
+    filter: brightness(0.3);
+  }
+  32% {
+    filter: brightness(0.8);
+  }
+  42% {
+    filter: brightness(0.5);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+@keyframes glow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nav-settle {
+  to {
+    transform: translateY(9%);
+  }
+}
+@keyframes logo-shrink {
+  to {
+    transform: scale(0.86);
+  }
 }
