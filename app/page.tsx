@@ -359,6 +359,18 @@ export default function Home() {
                 </a>
               </li>
               <li className="flex items-center gap-4">
+                <Icon name="instagram" className="size-[1.35em] text-gold-light" strokeWidth={3} />
+                <a
+                  href={site.instagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Instagram: ${site.instagram.handle}`}
+                  className="py-2 hover:underline"
+                >
+                  {site.instagram.handle}
+                </a>
+              </li>
+              <li className="flex items-center gap-4">
                 <Icon name="pin" className="size-[1.35em] text-gold-light" strokeWidth={3} />
                 <address className="py-2 not-italic">{site.address}</address>
               </li>

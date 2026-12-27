@@ -432,19 +432,19 @@
     }
   }
 
-  /* Glow over the chandelier in the hero photo. The photo is centred and covers
-     this box, so on wide screens the glow is placed by the photo's own size. */
+  /* Glow over the floodlights in the hero photo. From 640px the photo covers this
+     box with object-position 70%, so the glow is placed by the photo's own size. */
   .hero-photo {
-    --glow-x: 50cqw;
-    --glow-y: 30cqh;
+    --glow-x: 45cqw;
+    --glow-y: 48cqh;
     --glow-size: 62cqw;
     container-type: size;
   }
   @media (min-width: 40rem) {
     .hero-photo {
       --photo: max(100cqw, 177.7cqh);
-      --glow-x: calc(50cqw + 0.24 * var(--photo));
-      --glow-y: 28cqh;
+      --glow-x: calc(0.7 * (100cqw - var(--photo)) + 0.722 * var(--photo));
+      --glow-y: 47.5cqh;
       --glow-size: calc(0.24 * var(--photo));
     }
   }

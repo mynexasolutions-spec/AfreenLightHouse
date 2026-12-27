@@ -3,11 +3,11 @@ import { siteImage } from "@/lib/images";
 import { site } from "@/lib/site";
 import { Icon } from "./icons";
 
-const alt = "Outdoor wedding entrance decorated with lights, drapes and flowers";
+const alt = "Lawn event under a canopy of fairy lights, with a decorated table";
 
 export function Hero({ fallback }: { fallback: string }) {
-  const wide = siteImage("hero-desktop");
-  const tall = siteImage("hero-mobile") ?? fallback;
+  const wide = siteImage("hero-lawn-wide");
+  const tall = siteImage("hero-lawn-mobile") ?? fallback;
 
   const desktop = getImageProps({
     alt,
@@ -19,8 +19,8 @@ export function Hero({ fallback }: { fallback: string }) {
   const { srcSet, ...mobile } = getImageProps({
     alt,
     src: tall,
-    width: 1080,
-    height: 1920,
+    width: 633,
+    height: 791,
     sizes: "100vw",
     loading: "eager",
     fetchPriority: "high",
@@ -40,7 +40,7 @@ export function Hero({ fallback }: { fallback: string }) {
         <img
           {...mobile}
           alt={alt}
-          className={`absolute inset-0 size-full object-cover object-[center_10%] sm:object-[center_20%] sm:[clip-path:polygon(70%_0,100%_0,100%_100%,37.5%_100%,45.5%_76.5%,50%_48%,56%_19%,61.5%_8%)] ${wide ? "" : "sm:left-auto sm:w-[62%] sm:[clip-path:none]"}`}
+          className={`absolute inset-0 size-full object-cover sm:object-[70%_center] sm:[clip-path:polygon(70%_0,100%_0,100%_100%,37.5%_100%,45.5%_76.5%,50%_48%,56%_19%,61.5%_8%)] ${wide ? "" : "sm:left-auto sm:w-[62%] sm:[clip-path:none]"}`}
         />
       </picture>
 

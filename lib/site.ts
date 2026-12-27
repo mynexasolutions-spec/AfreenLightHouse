@@ -6,6 +6,10 @@ export const site = {
   /** Number that receives WhatsApp enquiries, with country code. */
   whatsapp: "919368534430",
   email: "tofeeka761@gmail.com",
+  instagram: {
+    handle: "@afreenlighthouse0",
+    url: "https://www.instagram.com/afreenlighthouse0",
+  },
   address: "Shakti Nagar, Puchdi Road, Ramnagar, Jim Corbett - 244715",
 };
 

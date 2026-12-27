@@ -82,6 +82,13 @@ const paths = {
       <path d="m6 13 18 14 18-14" />
     </>
   ),
+  instagram: (
+    <>
+      <rect x="6" y="6" width="36" height="36" rx="10" />
+      <circle cx="24" cy="24" r="8.5" />
+      <path d="M34 14h.02" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof paths;
