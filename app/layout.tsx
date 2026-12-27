@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans, Source_Serif_4 } from "next/font/google";
+import { Noto_Sans, Playfair_Display, Source_Serif_4 } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { Logo } from "@/components/logo";
@@ -13,6 +13,13 @@ const notoSans = Noto_Sans({
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
+});
+
+// Logo only.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: "700",
 });
 
 export const metadata: Metadata = {
@@ -29,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${notoSans.variable} ${sourceSerif.variable}`}
+      className={`${notoSans.variable} ${sourceSerif.variable} ${playfair.variable}`}
     >
       <body>
         <Navbar logo={<Logo />} />

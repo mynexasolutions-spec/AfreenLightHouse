@@ -2,12 +2,26 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { Photo } from "@/lib/images";
+
+/** Grid cells per batch: fills whole rows with either two or three columns. */
+const BATCH_CELLS = 24;
+
+/** How many photos fit in the given number of cells; wide photos take two. */
+function photosInCells(photos: Photo[], cells: number) {
+  let used = 0;
+  const end = photos.findIndex(({ wide }) => (used += wide ? 2 : 1) > cells);
+  return end === -1 ? photos.length : end;
+}
 
 export function GalleryGrid({ photos }: { photos: Photo[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
   const [loaded, setLoaded] = useState<string | null>(null);
+  const [batches, setBatches] = useState(1);
+  const grid = useRef<HTMLUListElement>(null);
+  const shown = photosInCells(photos, batches * BATCH_CELLS);
   const photo = index === null ? null : photos[index];
 
   const move = (step: number) =>
@@ -15,12 +29,12 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-[clamp(0.75rem,1.6vw,2rem)] md:grid-cols-3">
-        {photos.map(({ src, alt }, i) => (
+      <ul ref={grid} className="grid grid-flow-dense grid-cols-2 gap-[clamp(0.75rem,1.6vw,2rem)] md:grid-cols-3">
+        {photos.slice(0, shown).map(({ src, alt, wide }, i) => (
           <li
             key={src}
             data-reveal
-            className="max-md:last:odd:col-span-2 max-md:last:odd:mx-auto max-md:last:odd:w-1/2"
+            className={wide ? "col-span-2" : undefined}
           >
             <button
               type="button"
@@ -29,20 +43,44 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
                 setIndex(i);
                 dialog.current?.showModal();
               }}
-              className="relative block aspect-[5/6] w-full cursor-pointer overflow-hidden rounded-2xl"
+              className="relative block h-full w-full cursor-pointer overflow-hidden rounded-2xl"
             >
+              {/* Sets the height; a wide photo then stretches to match its row. */}
+              <span className={`block ${wide ? "aspect-[7/4]" : "aspect-[5/6]"}`} />
               <Image
                 src={src}
                 alt=""
                 fill
                 loading={i < 3 ? "eager" : "lazy"}
-                sizes="(max-width: 767px) 46vw, 31vw"
-                className="object-cover object-top transition-transform duration-300 hover:scale-[1.03]"
+                sizes={
+                  wide
+                    ? "(max-width: 767px) 92vw, 62vw"
+                    : "(max-width: 767px) 46vw, 31vw"
+                }
+                className="object-cover transition-transform duration-300 hover:scale-[1.03]"
               />
             </button>
           </li>
         ))}
       </ul>
+
+      {shown < photos.length && (
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={() => {
+              flushSync(() => setBatches(batches + 1));
+              // Keeps keyboard users at the first new photo.
+              grid.current?.children[shown]
+                ?.querySelector("button")
+                ?.focus({ preventScroll: true });
+            }}
+          >
+            Load More Photos
+          </button>
+        </div>
+      )}
 
       <dialog
         ref={dialog}

@@ -3,6 +3,7 @@
 @theme inline {
   --font-sans: var(--font-noto-sans), system-ui, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-logo: var(--font-playfair), Georgia, serif;
 }
 
 @theme {
