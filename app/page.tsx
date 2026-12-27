@@ -34,6 +34,46 @@ const reasons: Item[] = [
   { icon: "layers", label: "Everything in One Place" },
 ];
 
+// Fills two rows of four on large screens: the wide photo takes two columns.
+const homePhotos = [
+  {
+    name: "chandelier-stage",
+    alt: "Large crystal chandelier in a draped hall with a stage",
+    position: "object-[center_15%]",
+  },
+  {
+    name: "red-canopy-dinner",
+    alt: "Red draped canopy with chandeliers over a dinner event",
+    position: "object-[75%_center]",
+    wide: true,
+  },
+  {
+    name: "fairy-light-dance",
+    alt: "Dance floor under a canopy of fairy lights",
+    position: "object-center",
+  },
+  {
+    name: "fairy-light-lawn",
+    alt: "Lawn dining under hundreds of fairy lights",
+    position: "object-center",
+  },
+  {
+    name: "chandelier-hall",
+    alt: "Banquet hall with chandeliers and draped ceiling",
+    position: "object-[center_50%]",
+  },
+  {
+    name: "crystal-chandeliers",
+    alt: "Group of crystal chandeliers hanging from a dark ceiling",
+    position: "object-[25%_center]",
+  },
+  {
+    name: "lawn-marquee",
+    alt: "Lawn marquee with cream drapes and chandeliers at dusk",
+    position: "object-bottom",
+  },
+];
+
 function IconItem({ icon, label, light }: Item & { light?: boolean }) {
   return (
     <li className="flex flex-col items-center gap-2 px-2 text-center leading-snug font-semibold">
@@ -115,11 +155,11 @@ export default function Home() {
             <div className="absolute inset-y-0 right-0 left-2 -z-20 -skew-y-1 rounded-3xl bg-gold" />
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border-4 border-ivory">
               <Image
-                src={siteImage("about") ?? arches?.src ?? ""}
-                alt="Outdoor event decorated with warm lights"
+                src={siteImage("about-marquee") ?? arches?.src ?? ""}
+                alt="Lawn marquee with cream drapes, chandeliers and white sofas at dusk"
                 fill
                 sizes="(max-width: 1023px) 92vw, 46vw"
-                className="object-cover"
+                className="object-cover object-[center_72%]"
               />
             </div>
           </div>
@@ -211,18 +251,24 @@ export default function Home() {
         <div className="container-main">
           <SectionHeading label="Gallery" title="Lighting Up Every Occasion" />
           <CardSlider itemName="photos">
-            {photos.slice(0, 4).map(({ src, alt }) => (
-              <li key={src}>
+            {homePhotos.map(({ name, alt, position, wide }) => (
+              <li key={name} className={wide ? "lg:col-span-2" : undefined}>
                 <Link
                   href="/gallery"
-                  className="lift relative block aspect-[5/6] overflow-hidden rounded-2xl"
+                  className={`lift relative block aspect-[5/6] overflow-hidden rounded-2xl ${wide ? "lg:aspect-auto lg:h-full" : ""}`}
                 >
                   <Image
-                    src={src}
+                    src={`/images/home-${name}.webp`}
                     alt={alt}
                     fill
-                    sizes="(max-width: 1023px) 46vw, 23vw"
-                    className="object-cover object-top"
+                    // The wide photo is cropped at the sides on small screens, so
+                    // it needs more pixels than its card is wide.
+                    sizes={
+                      wide
+                        ? "(max-width: 1023px) 120vw, 56vw"
+                        : "(max-width: 1023px) 46vw, 23vw"
+                    }
+                    className={`object-cover ${position}`}
                   />
                 </Link>
               </li>

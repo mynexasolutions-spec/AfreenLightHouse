@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { Lightbox } from "@/components/lightbox";
 import type { Photo } from "@/lib/images";
 
 /** Grid cells per batch: fills whole rows with either two or three columns. */
@@ -82,48 +83,27 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
         </div>
       )}
 
-      <dialog
+      <Lightbox
         ref={dialog}
-        aria-label="Photo viewer"
+        label="Photo viewer"
+        onMove={move}
         onClose={() => {
           setIndex(null);
           setLoaded(null);
         }}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") move(-1);
-          if (e.key === "ArrowRight") move(1);
-        }}
-        className="lightbox m-0 h-dvh max-h-none w-full max-w-none bg-black p-3 text-ivory backdrop:bg-black open:flex open:flex-col sm:p-5"
       >
-        <div className="relative min-h-0 grow">
-          {photo && (
-            <Image
-              key={photo.src}
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="100vw"
-              onLoad={() => setLoaded(photo.src)}
-              className={`object-contain transition duration-300 ease-out ${loaded === photo.src ? "" : "scale-92 opacity-0"}`}
-            />
-          )}
-        </div>
-        <div className="flex justify-center gap-2 pt-3 sm:gap-4">
-          <button type="button" className="btn btn-gold" onClick={() => move(-1)}>
-            Previous
-          </button>
-          <button type="button" className="btn btn-gold" onClick={() => move(1)}>
-            Next
-          </button>
-          <button
-            type="button"
-            className="btn btn-outline"
-            onClick={() => dialog.current?.close()}
-          >
-            Close
-          </button>
-        </div>
-      </dialog>
+        {photo && (
+          <Image
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes="100vw"
+            onLoad={() => setLoaded(photo.src)}
+            className={`object-contain transition duration-300 ease-out ${loaded === photo.src ? "" : "scale-92 opacity-0"}`}
+          />
+        )}
+      </Lightbox>
     </>
   );
 }

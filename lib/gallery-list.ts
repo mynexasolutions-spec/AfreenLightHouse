@@ -1,6 +1,6 @@
 /**
  * Gallery photos in display order. Files are in public/Gallery. Wide photos take
- * two columns. The first four are also shown on the home page.
+ * two columns.
  */
 export const galleryList: { file: string; alt: string; wide?: true }[] = [
   { file: "event-01.webp", alt: "Entrance gate with red drapes, roses and a glowing chandelier" },
